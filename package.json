@@ -12,6 +12,7 @@
     "eval": "tsx eval/run.ts",
     "eval:agent": "tsx eval/run-investigations.ts",
     "eval:holdout": "tsx eval/run-holdout.ts",
+    "eval:reliability": "tsx eval/reliability.ts",
     "demo:record": "tsx scripts/record-demo.ts",
     "agent:example": "tsx examples/mcp-agent.ts"
   },

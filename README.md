@@ -155,6 +155,19 @@ independent examples or an estimate of production accuracy.
 | Regression tests | Engine, both incident definitions, investigator, provider clients, sessions, HTTP, and outside agents; browser workflows on desktop and mobile | **85/85** tests; **3/3** browser workflows |
 | [Recovery-engine determinism](EVALUATION.md) | Regression evidence: 9 authored failure scenarios against simulated APIs, scored by final state and handled requests. No model calls or live apps | **450/450** (50 per scenario); exercises recovery mechanics within the simulator |
 
+Pooled totals hide uneven cases, so `npm run eval:reliability` also reports
+[pass^k](https://arxiv.org/abs/2406.12045), the metric from τ-bench: the chance that k trials of
+the same case all pass. It is computed from the committed first-run holdout results, with cases
+weighted equally. At three trials per case, pass^3 is the share of cases that passed every time.
+
+| Suite | Cases | Trials passed | pass^1 | pass^2 | pass^3 |
+| --- | --- | --- | --- | --- | --- |
+| Holdout v1 | 4 | 10/12 | 0.83 | 0.67 | 0.50 |
+| Holdout v2 | 5 | 15/15 | 1.00 | 1.00 | 1.00 |
+| Holdout v3, second incident | 6 | 17/18 | 0.94 | 0.89 | 0.83 |
+
+With 4 to 6 cases per suite, these describe the recorded runs, not expected production reliability.
+
 All model evaluations use one model through OpenRouter; there is no cross-model comparison.
 These results belong to the versions recorded in each report. The later malformed-arguments
 fix has separate small-run validation, not a new frozen holdout. Broader live acceptance
@@ -409,6 +422,7 @@ npm run eval -- --trials 50 --write   # updates EVALUATION.md and eval/results.j
 npm run eval:agent -- --mode mock --trials 3 --write  # scripted harness control
 npm run eval:agent -- --mode model --trials 3 --write # real OpenRouter calls; simulated app state
 npm run eval:holdout -- --mock        # frozen holdout scorer check; no model calls
+npm run eval:reliability              # pass^k from the recorded holdouts; no model calls
 ```
 
 The engine suite runs the recorded agent and a repair through nine scenarios: a correct repair,
